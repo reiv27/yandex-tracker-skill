@@ -6,17 +6,9 @@
 - Check local Markdown links and the skill frontmatter after editing. Use the bundled skill validator when available. Verify affected operations against the documented API or a simulated response. Live issue changes require a specific user request.
 - Write commit messages in English with `NEW:`, `UPD:`, or `FIX:` prefixes. Keep commit messages, pull requests, and repository documents free of agent attribution.
 
-## vkusvill organization
+## Yandex Cloud organization ID
 
-These settings apply to the vkusvill Yandex Cloud organization connected to Tracker.
-
-| Field | Value |
-| --- | --- |
-| Display name | `vkusvill` |
-| Technical name | `aa8ew4af8xc8z1bh` |
-| Organization ID | `bpfr3e6s3jut0t8hru17` |
-
-Set `TRACKER_ORGANIZATION_ID` to the organization ID and send it as `X-Cloud-Org-ID`. The technical name is listed for reference.
+Open the [Yandex Cloud Center dashboard](https://center.yandex.cloud/dashboard), select your organization, and copy its ID. Set `TRACKER_ORGANIZATION_ID` to that value and send it as `X-Cloud-Org-ID`.
 
 ## Troubleshooting
 
