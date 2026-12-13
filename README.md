@@ -16,14 +16,16 @@
 
 ```bash
 mkdir -p "$HOME/.agents/skills"
-ln -s "$PWD/skills/yandex-tracker" "$HOME/.agents/skills/yandex-tracker"
+ln -s "$PWD/skills/yandex-tracker" "$HOME/.agents/skills/"
 ```
 
-Codex читает навык по этой ссылке. Если по этому пути уже есть установка, сначала проверь, куда она указывает. Если навык не появился в списке после установки, перезапусти Codex. [Как Codex находит навыки](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)
+Codex читает навык по этой ссылке. Если `ln` сообщает `File exists`, проверь существующую установку командой `ls -ld ~/.agents/skills/yandex-tracker`. Если навык не появился в списке после установки, перезапусти Codex. [Как Codex находит навыки](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)
 
 ## Подключение
 
-Пройди [пошаговую инструкцию](skills/yandex-tracker/references/access.md). Она ведёт от получения OAuth-токена и ID организации до проверки REST API и запуска Codex с MCP. Начни с чтения одной доступной задачи. После проверки можно выполнять операции записи, если приложению выдано право `tracker:write`.
+Пройди настройку от получения OAuth-токена до проверки подключения. Для проверки выбери задачу, к которой у тебя есть доступ. Попроси агента прочитать её **через встроенный MCP** и вернуть название и статус. Если сервер виден в `/mcp`, но чтение возвращает `401`, в руководстве есть контрольный запрос из терминала. [Пошаговая инструкция](skills/yandex-tracker/references/access.md)
+
+После подключения можно запрашивать свои задачи. Для операций записи приложению нужно право `tracker:write`.
 
 ```text
 $yandex-tracker Покажи задачи, назначенные на меня.
